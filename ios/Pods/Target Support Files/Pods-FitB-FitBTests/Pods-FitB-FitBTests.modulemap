@@ -1,0 +1,6 @@
+framework module Pods_FitB_FitBTests {
+  umbrella header "Pods-FitB-FitBTests-umbrella.h"
+
+  export *
+  module * { export * }
+}

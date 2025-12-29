@@ -58,11 +58,15 @@ class HeaderSearch extends React.Component {
   render() {
     const { searchText, searchData } = this.state;
     const windowWidth = Dimensions.get('window').width;
+    // console.log(this.props.navigation)
+    // const state = this.props.navigation.getState();
+    // console.log('All routes:', state.routes);
+    // console.log('Current route:', state.routes[state.index]);
 
     const renderItem = ({ item }) => (
       <TouchableOpacity
         style={{ flex: 1, flexDirection: 'row', backgroundColor: '#fff', borderBottomWidth: 1 }}
-        onPress={() => this.props.navigation.navigate('Detail', { "id": item.id })}
+        onPress={() => this.props.navigation.navigate('Home', { screen: 'Detail', params: { "id": item.id } })}
       >
         <Image source={{ uri: item.image ? item.image_data.upload : null }} defaultSource={require("../assets/HthptLhs.jpg")} style={styles.imageView} />
         <Text style={styles.textView} >{item.book_name}</Text>

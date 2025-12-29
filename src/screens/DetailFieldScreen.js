@@ -132,7 +132,7 @@ class DetailFieldScreen extends React.Component {
         return (
           <TouchableOpacity
             style={styles.productBooks}
-            onPress={() => this.props.navigation.navigate('Detail', { "id": book.id, "isBieuMau": isBieuMau ? true : false })}>
+            onPress={() => this.props.navigation.navigate('DetailBookCategory', { "id": book.id, "isBieuMau": isBieuMau ? true : false })}>
             <Image source={{ uri: book.image ? book.image_data.upload : null }} defaultSource={require("../assets/HthptLhs.jpg")} style={stylesGlobal.logoImages} />
             <View style={{ padding: 5 }}>
               <Text style={stylesGlobal.paragraph} numberOfLines={2}>{book.book_name}</Text>

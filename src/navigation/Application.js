@@ -29,6 +29,7 @@ import ForgetPasswordScreen from '@/screens/ForgetPasswordScreen';
 import SearchScreen from '@/screens/SearchScreen';
 import ConfirmScreen from '@/screens/ConfirmScreen';
 import LinkWebsiteScreen from '@/screens/LinkWebsiteScreen';
+import PaymentFormScreen from '@/screens/PaymentFormScreen'
 
 import { NXBSERVER_URL } from '@/utility/constants';
 
@@ -41,18 +42,20 @@ import GLOBAL from '../../global.js'
 import HeaderSearch from '../components/HeaderSearch'
 import CustomSidebarMenu from '../components/CustomSidebarMenu'
 
-const headerTextNxbNews = <View style={{ alignItems: "center", justifyContent: 'center', width: Platform.OS === 'ios' ? "100%" : "100%" }}>
+const headerTextNxbNews = <View style={{ alignItems: "center", justifyContent: 'center', flex: 1 }}>
   <Text style={stylesGlobal.headerTextMain}>{`NHÀ XUẤT BẢN TƯ PHÁP`}</Text>
   <Text style={stylesGlobal.headerTextSub}>{`Judicial Publishing House`}</Text>
 </View>
 
-const headerTextNxb = <View style={{ alignItems: "center", justifyContent: 'center', width: Platform.OS === 'ios' ? "100%" : "86%" }}>
+const headerTextNxb = <View style={{ alignItems: "center", justifyContent: 'center', width: "100%", }}>
   <Text style={stylesGlobal.headerTextMain}>{`NHÀ XUẤT BẢN TƯ PHÁP`}</Text>
   <Text style={stylesGlobal.headerTextSub}>{`Judicial Publishing House`}</Text>
 </View>
 
 const headerTextNxbWithSearch = (navigation) => {
-  return <View style={{ alignItems: "center", justifyContent: 'center', marginTop: 5, width: Platform.OS === 'ios' ? "100%" : "100%" }}>
+  return <View style={{
+    alignItems: "center", justifyContent: 'center', marginTop: 5, width: "100%"
+  }}>
     <Text style={stylesGlobal.headerTextMain}>{`NHÀ XUẤT BẢN TƯ PHÁP`}</Text>
     <Text style={stylesGlobal.headerTextSub}>{`Judicial Publishing House`}</Text>
     <HeaderSearch style={{ marginTop: 10 }} navigation={navigation} />
@@ -90,6 +93,7 @@ function NewsStackScreen({ navigation }) {
           />
         ),
         headerTintColor: '#fff',
+        headerTitleAlign: 'center',
         headerTitleStyle: {
           fontWeight: 'bold',
         }
@@ -101,6 +105,7 @@ function NewsStackScreen({ navigation }) {
         options={{
           title: 'Tin tức',
           headerStyle: { height: headerStyleHeight },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxbNews,
           headerLeft: () => headerLeftDrawer(navigation),
           headerRight: () => headerRightButton(navigation)
@@ -112,6 +117,7 @@ function NewsStackScreen({ navigation }) {
         options={{
           title: '',
           headerStyle: { height: headerStyleHeight },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxb,
         }}
       />
@@ -145,6 +151,7 @@ function AccountStackScreen({ navigation }) {
         options={{
           title: 'Đăng nhập',
           headerStyle: { height: headerStyleHeight },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxb,
           headerLeft: () => headerLeftDrawer(navigation)
         }}
@@ -155,6 +162,7 @@ function AccountStackScreen({ navigation }) {
         options={{
           title: 'Tài khoản',
           headerStyle: { height: headerStyleHeight },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxb,
           headerLeft: () => headerLeftDrawer(navigation)
         }}
@@ -225,7 +233,8 @@ function CartStackScreen({ navigation }) {
           />
         ),
         headerTintColor: '#fff',
-        headerTitleStyle: {
+        headerTitleAlign: 'center',
+          headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
@@ -236,6 +245,7 @@ function CartStackScreen({ navigation }) {
         options={{
           title: '',
           headerStyle: { height: headerStyleHeight },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxb,
           headerLeft: () => headerLeftDrawer(navigation)
         }}
@@ -291,7 +301,8 @@ function AboutUsStackScreen({ navigation }) {
           />
         ),
         headerTintColor: '#fff',
-        headerTitleStyle: {
+        headerTitleAlign: 'center',
+          headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
@@ -302,6 +313,7 @@ function AboutUsStackScreen({ navigation }) {
         options={{
           title: 'Hướng dẫn chung',
           headerStyle: { height: headerStyleHeight },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxb,
           headerLeft: () => headerLeftDrawer(navigation)
         }}
@@ -339,7 +351,8 @@ function CategoryStackScreen({ route, navigation }) {
           />
         ),
         headerTintColor: '#fff',
-        headerTitleStyle: {
+        headerTitleAlign: 'center',
+          headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
@@ -351,6 +364,7 @@ function CategoryStackScreen({ route, navigation }) {
           title: '',
           headerStyle: { height: headerStyleHeight },
           headerLeftContainerStyle: { margin: 5 },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxbWithSearch(navigation),
           headerLeft: () => headerLeftDrawer(navigation),
           headerRight: () => headerRightButton(navigation)
@@ -363,6 +377,7 @@ function CategoryStackScreen({ route, navigation }) {
           title: '',
           headerStyle: { height: headerStyleHeight },
           headerLeftContainerStyle: { margin: 5 },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxbWithSearch(navigation),
           headerLeft: () => headerLeftDrawer(navigation),
           headerRight: () => headerRightButton(navigation)
@@ -395,7 +410,8 @@ function HomeStackScreen({ navigation }) {
           />
         ),
         headerTintColor: '#fff',
-        headerTitleStyle: {
+        headerTitleAlign: 'center',
+          headerTitleStyle: {
           fontWeight: 'bold',
         },
         headerTitleContainerStyle: { borderColor: '#df0101' }
@@ -407,7 +423,14 @@ function HomeStackScreen({ navigation }) {
         options={{
           title: '',
           headerStyle: { height: headerStyleHeight },
+          headerTitleContainerStyle: {
+            left: 0,
+            right: 0,
+            paddingHorizontal: 0, // This is the main fix
+            marginHorizontal: 0,  // Sometimes margin needs to be zeroed too
+          },
           headerLeftContainerStyle: { margin: 5 },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxbWithSearch(navigation),
           headerLeft: () => headerLeftDrawer(navigation),
           headerRight: () => headerRightButton(navigation)
@@ -429,6 +452,7 @@ function HomeStackScreen({ navigation }) {
           title: '',
           headerStyle: { height: headerStyleHeight },
           headerLeftContainerStyle: { margin: 5 },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxbWithSearch(navigation),
           headerRight: () => headerRightButton(navigation)
         }}
@@ -532,7 +556,8 @@ function SearchStackScreen({ navigation }) {
           />
         ),
         headerTintColor: '#fff',
-        headerTitleStyle: {
+        headerTitleAlign: 'center',
+          headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
@@ -543,6 +568,7 @@ function SearchStackScreen({ navigation }) {
         options={{
           title: 'Tìm kiếm',
           headerStyle: { height: headerStyleHeight },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxb,
           headerLeft: () => headerLeftDrawer(navigation)
         }}
@@ -565,7 +591,8 @@ function PaymentFormStackScreen({ navigation }) {
           />
         ),
         headerTintColor: '#fff',
-        headerTitleStyle: {
+        headerTitleAlign: 'center',
+          headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
@@ -576,6 +603,7 @@ function PaymentFormStackScreen({ navigation }) {
         options={{
           title: 'Hướng dẫn đặt Biểu mẫu, sổ hộ tịch.',
           headerStyle: { height: headerStyleHeight },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxb,
           headerLeft: () => headerLeftDrawer(navigation)
         }}
@@ -598,7 +626,8 @@ function GuideStackScreen({ navigation }) {
           />
         ),
         headerTintColor: '#fff',
-        headerTitleStyle: {
+        headerTitleAlign: 'center',
+          headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
@@ -609,6 +638,7 @@ function GuideStackScreen({ navigation }) {
         options={{
           title: 'Hướng dẫn chung',
           headerStyle: { height: headerStyleHeight },
+          headerTitleAlign: 'center',
           headerTitle: props => headerTextNxb,
           headerLeft: () => headerLeftDrawer(navigation)
         }}

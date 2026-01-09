@@ -88,7 +88,8 @@ class BookScreen extends React.Component {
         booksInCart[bookId] = 1
       }
       storeData(booksInCart).then(() => {
-        this.props.navigation.navigate('Cart')
+        let nav = this.props.navigation
+        this.props.navigation.navigate('HomeDrawer', { screen: 'Cart', });
       })
     })
   }

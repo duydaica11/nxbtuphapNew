@@ -234,7 +234,7 @@ function CartStackScreen({ navigation }) {
         ),
         headerTintColor: '#fff',
         headerTitleAlign: 'center',
-          headerTitleStyle: {
+        headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
@@ -302,7 +302,7 @@ function AboutUsStackScreen({ navigation }) {
         ),
         headerTintColor: '#fff',
         headerTitleAlign: 'center',
-          headerTitleStyle: {
+        headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
@@ -332,6 +332,7 @@ function CategoryStackScreen({ route, navigation }) {
       // Do something manually
       GLOBAL.cateIdForScreen = 0
       if (route.name == "Category") {
+        console.log(navigation.getState().routeNames)
         navigation.navigate("CategoryList")
       }
 
@@ -352,7 +353,7 @@ function CategoryStackScreen({ route, navigation }) {
         ),
         headerTintColor: '#fff',
         headerTitleAlign: 'center',
-          headerTitleStyle: {
+        headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
@@ -411,7 +412,7 @@ function HomeStackScreen({ navigation }) {
         ),
         headerTintColor: '#fff',
         headerTitleAlign: 'center',
-          headerTitleStyle: {
+        headerTitleStyle: {
           fontWeight: 'bold',
         },
         headerTitleContainerStyle: { borderColor: '#df0101' }
@@ -557,7 +558,7 @@ function SearchStackScreen({ navigation }) {
         ),
         headerTintColor: '#fff',
         headerTitleAlign: 'center',
-          headerTitleStyle: {
+        headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
@@ -571,6 +572,15 @@ function SearchStackScreen({ navigation }) {
           headerTitleAlign: 'center',
           headerTitle: props => headerTextNxb,
           headerLeft: () => headerLeftDrawer(navigation)
+        }}
+      />
+      <SearchStack.Screen
+        name="AdvanceSearchDetail"
+        component={BookScreen}
+        options={{
+          title: '',
+          headerStyle: { height: headerStyleHeight },
+          headerTitle: props => headerTextNxb
         }}
       />
     </SearchStack.Navigator>
@@ -592,7 +602,7 @@ function PaymentFormStackScreen({ navigation }) {
         ),
         headerTintColor: '#fff',
         headerTitleAlign: 'center',
-          headerTitleStyle: {
+        headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
@@ -627,7 +637,7 @@ function GuideStackScreen({ navigation }) {
         ),
         headerTintColor: '#fff',
         headerTitleAlign: 'center',
-          headerTitleStyle: {
+        headerTitleStyle: {
           fontWeight: 'bold',
         }
       }}
